@@ -1,0 +1,16 @@
+# Gates de ci-standard (STANDARD.md §3), perfil tool. En local: `just check`.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: jdcarranzas/ci-standard/.github/workflows/python.yml@v1
+    with:
+      profile: tool
+      python-version: "3.12"
+      coverage-min: 90
+    secrets: inherit
