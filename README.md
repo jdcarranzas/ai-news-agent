@@ -1,15 +1,14 @@
-# AI Upskill Project — AI/ML News Agent Pipeline
+# AI News Agent
 
 **A multi-agent system that fetches tech news, keeps the AI/ML-relevant stories,
-and writes a daily newsletter** — built milestone by milestone in Blend's AI
-engineering upskill curriculum.
+and writes a daily newsletter.**
+
+## What it is
 
 ```
 HN API · HN RSS · GitHub Trending ─► SQLite ─► NewsFilterAgent ─► SummarizerAgent ─► WriterAgent ─► newsletter.md
      (async, rate-limited)          (MCP)      (LLM + tools)     (+ SearchSkill/MCP)
 ```
-
-## Features
 
 - 🚀 **Async fetching** from Hacker News, RSS and GitHub Trending, concurrent and rate-limited (Strategy pattern)
 - 🧱 **SOLID architecture**: `BaseFetcher` / `BaseAgent` templates, dependency injection, `FetcherFactory`
@@ -17,19 +16,25 @@ HN API · HN RSS · GitHub Trending ─► SQLite ─► NewsFilterAgent ─► 
 - 🔧 **Function calling**: safe AST calculator + (mock) web search
 - 🔌 **MCP**: SQLite database server (`query_articles`, `search_articles`, `get_sources`) used by a reusable `SearchSkill`
 - 📊 **Evaluation**: 30-case golden dataset, accuracy / precision / recall / F1, score MAE
-- ✅ **~240 tests, 98 % coverage**; unit tests never call a real LLM
+- ✅ **232 tests, 98 % line coverage**, none of them calls a real LLM or the network (8 more live tests are optional)
 
-## Quick start
+## Why
 
-Requires Python 3.11+ and one LLM provider key.
+Tech feeds mix a few AI/ML stories with a lot of noise. This pipeline reads them once a day, keeps what matters to
+an AI/ML engineer and explains each decision: every kept or dropped article has a score and a reason on disk.
+
+It is also a study of how to trust an LLM step: the filter is measured against hand-labelled cases instead of being
+judged by eye.
+
+## How to run
+
+Requires [uv](https://docs.astral.sh/uv/) (it installs Python 3.12) and one LLM provider key.
 
 ```bash
-git clone <your fork URL>
-cd AIUpskillProject
-python -m venv venv
-venv\Scripts\activate            # Windows  (macOS/Linux: source venv/bin/activate)
-pip install -r requirements.txt
-copy .env.example .env           # macOS/Linux: cp .env.example .env
+git clone https://github.com/jdcarranzas/ai-news-agent
+cd ai-news-agent
+uv sync
+cp .env.example .env
 ```
 
 Edit `.env`:
@@ -39,19 +44,18 @@ LITELLM_MODEL=openai/gpt-4.1-nano    # any LiteLLM model string
 OPENAI_API_KEY=sk-...                # the key for that provider
 ```
 
-Check the setup: `python scripts/verify_setup.py` and `python scripts/llm_smoke_test.py`.
-
-## Usage
+Check the setup: `uv run python scripts/verify_setup.py` and `uv run python scripts/llm_smoke_test.py` (both make one
+small LLM call).
 
 | Command | What it does |
 |---------|--------------|
-| `python -m src.complete_pipeline` | **Everything**: fetch → DB → filter → summarise → newsletter |
-| `python -m src.complete_pipeline --skip-fetch --max-articles 15` | Re-run on the last fetch, capping LLM calls |
-| `python -m src.main` | Fetch only → `data/articles/` |
-| `python -m src.pipeline [--enhanced]` | Fetch + filter only (`--enhanced` = with tools) |
-| `python -m src.evaluation.evaluator [--model M] [--threshold N]` | Score the filter on the golden dataset |
-| `python scripts/mcp_hello_client.py` | MCP hello world |
-| `python scripts/mcp_db_smoke_test.py` | Fill the DB and query it through MCP |
+| `uv run python -m src.complete_pipeline` | **Everything**: fetch → DB → filter → summarise → newsletter |
+| `uv run python -m src.complete_pipeline --skip-fetch --max-articles 15` | Re-run on the last fetch, capping LLM calls |
+| `uv run python -m src.main` | Fetch only → `data/articles/` |
+| `uv run python -m src.pipeline [--enhanced]` | Fetch + filter only (`--enhanced` = with tools) |
+| `uv run python -m src.evaluation.evaluator [--model M] [--threshold N]` | Score the filter on the golden dataset |
+| `uv run python scripts/mcp_hello_client.py` | MCP hello world |
+| `uv run python scripts/mcp_db_smoke_test.py` | Fill the DB and query it through MCP |
 
 Outputs:
 
@@ -64,16 +68,25 @@ Outputs:
 | `data/output/newsletter.md` | **The newsletter** |
 | `data/evaluation/evaluation_report.md` | Evaluation metrics and misclassified cases |
 
-## Evaluation
+## How it's tested
+
+```bash
+uv run pytest -m "not network and not llm"   # 232 tests: no network, no API cost
+uv run pytest -m network                     # 4 live tests against Hacker News and GitHub (skipped when offline)
+uv run pytest -m llm                         # 4 tiny real LLM calls (skipped without a model and key)
+uv run ruff check . && uv run ruff format --check .
+```
+
+### Evaluation
 
 The filter agent is scored against `data/evaluation/golden_dataset.json`:
-30 hand-labelled cases (16 relevant / 14 not) — the curriculum's 10, 10 real
+30 hand-labelled cases (16 relevant / 14 not) — 10 from the course, 10 real
 titles fetched by this project (mostly title-only, like Hacker News), and 10
 borderline cases and traps (AI regulation, AI hardware, "AI" as a buzzword,
 "AI" = artificial insemination).
 
 ```bash
-python -m src.evaluation.evaluator
+uv run python -m src.evaluation.evaluator
 ```
 
 Latest run (`gpt-4.1-nano`, threshold 6): **accuracy 96.7 % (29/30), precision 100 %,
@@ -106,29 +119,19 @@ tests/                           unit tests (LLM mocked) + opt-in live tests
 docs/                            architecture, deployment, design decisions per milestone
 ```
 
-## Tests
-
-```bash
-pytest                              # everything (live tests auto-skip without network/API key)
-pytest -m "not llm"                 # no API cost
-pytest -m llm -v                    # 4 tiny real LLM calls
-pytest --cov=src --cov-report=term-missing
-ruff check src tests && ruff format --check src tests
-```
-
 ## Documentation
 
 - [`docs/architecture.md`](docs/architecture.md) — components, data flow, design principles
 - [`docs/deployment.md`](docs/deployment.md) — configuration, scheduling, troubleshooting
-- Design notes per milestone: [`design-decisions.md`](docs/design-decisions.md) (M2 SOLID),
-  [`agent-design.md`](docs/agent-design.md) (M3), [`mcp-pipeline-design.md`](docs/mcp-pipeline-design.md) (M4)
-- Original curriculum: [`docs/milestones/`](docs/milestones/), [`docs/curriculum/`](docs/curriculum/)
+- Design notes: [`design-decisions.md`](docs/design-decisions.md) (SOLID refactor),
+  [`agent-design.md`](docs/agent-design.md) (agents), [`mcp-pipeline-design.md`](docs/mcp-pipeline-design.md) (MCP)
 
-## Milestones
+## Project status
 
-- ✅ M0 Setup · ✅ M1 Async fetcher · ✅ M2 SOLID refactoring · ✅ M3 First agent with tools ·
-  ✅ M4 MCP multi-agent pipeline · ✅ M5 Evaluation & documentation
+Working end to end: fetching, filtering, summarising, writing and evaluation. The web search tool is a mock.
+Quality profile: **tool** ([ci-standard](https://github.com/jdcarranzas/ci-standard)).
 
 ## Acknowledgments
 
-Built on the [BLEND360/AIUpskillProject](https://github.com/BLEND360/AIUpskillProject) curriculum.
+Built on the [BLEND360/AIUpskillProject](https://github.com/BLEND360/AIUpskillProject) curriculum, Blend's AI
+engineering upskill program. The course material itself is not included here.

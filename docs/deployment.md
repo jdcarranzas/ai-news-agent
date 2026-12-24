@@ -17,12 +17,12 @@ The pipeline is a batch job: run it once a day and read
 
 ## Running
 
-Always run from the repository root with the virtual environment's Python
-(modules are run with `-m` so `src.` imports resolve):
+Always run from the repository root (modules are run with `-m` so `src.`
+imports resolve):
 
 ```bash
-venv\Scripts\activate
-python -m src.complete_pipeline
+uv sync
+uv run python -m src.complete_pipeline
 ```
 
 Useful flags: `--skip-fetch` (reuse the last fetch), `--max-articles N` (cap
@@ -36,26 +36,27 @@ result (no articles file, every LLM call failed) — schedulers can alert on it.
 **Windows — Task Scheduler**
 1. *Create Basic Task* → trigger *Daily*, e.g. 08:45.
 2. Action *Start a program*:
-   - Program: `C:\path\to\AIUpskillProject\venv\Scripts\python.exe`
+   - Program: `C:\path\to\ai-news-agent\.venv\Scripts\python.exe`
    - Arguments: `-m src.complete_pipeline`
-   - Start in: `C:\path\to\AIUpskillProject`
+   - Start in: `C:\path\to\ai-news-agent`
 3. To keep a log, use instead Program `cmd.exe` with arguments
-   `/c venv\Scripts\python.exe -m src.complete_pipeline >> data\pipeline.log 2>&1`.
+   `/c .venv\Scripts\python.exe -m src.complete_pipeline >> data\pipeline.log 2>&1`.
 
 **macOS / Linux — cron**
 ```cron
-45 8 * * * cd /path/to/AIUpskillProject && venv/bin/python -m src.complete_pipeline >> data/pipeline.log 2>&1
+45 8 * * * cd /path/to/ai-news-agent && .venv/bin/python -m src.complete_pipeline >> data/pipeline.log 2>&1
 ```
 
 ## Docker (optional)
 
 ```dockerfile
-FROM python:3.11-slim
+FROM python:3.12-slim
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir uv
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev
 COPY . .
-CMD ["python", "-m", "src.complete_pipeline"]
+CMD ["/app/.venv/bin/python", "-m", "src.complete_pipeline"]
 ```
 
 ```bash

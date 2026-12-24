@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Verify the local dev environment is ready for Milestone 1.
+Verify the local dev environment is ready.
 
 Run from the repo root:
 
-    python scripts/verify_setup.py
+    uv run python scripts/verify_setup.py
 
 Checks Python version, dependencies, .env, and that LiteLLM can reach the
 configured model. Prints a green ✅ for each step or a red ✗ with the fix.
@@ -17,8 +17,7 @@ import os
 import sys
 from pathlib import Path
 
-
-REQUIRED_PYTHON = (3, 11)
+REQUIRED_PYTHON = (3, 12)
 REQUIRED_PACKAGES = [
     "aiohttp",
     "feedparser",
@@ -40,8 +39,8 @@ def fail(msg: str, fix: str = "") -> None:
 def check_python_version() -> None:
     if sys.version_info < REQUIRED_PYTHON:
         fail(
-            f"Python version: {sys.version.split()[0]} (need ≥ 3.11)",
-            "Install Python 3.11+ from python.org, then recreate venv.",
+            f"Python version: {sys.version.split()[0]} (need ≥ 3.12)",
+            "Run `uv sync` (it installs the right Python).",
         )
     print(f"✅ Python version: {sys.version.split()[0]}")
 
@@ -52,8 +51,7 @@ def check_venv() -> None:
     if not in_venv:
         fail(
             "Virtual environment: not active",
-            "Run `source venv/bin/activate` (macOS/Linux) "
-            "or `venv\\Scripts\\activate` (Windows).",
+            "Run `uv run python scripts/verify_setup.py`.",
         )
     print("✅ Virtual environment: Active")
 
@@ -68,7 +66,7 @@ def check_dependencies() -> None:
     if missing:
         fail(
             f"Dependencies: missing {', '.join(missing)}",
-            "Run `pip install -r requirements.txt`.",
+            "Run `uv sync`.",
         )
     print("✅ Dependencies: All installed")
 
@@ -106,12 +104,12 @@ def check_env() -> tuple[str, str]:
 
 
 def check_project_structure() -> None:
-    required = ["src", "tests", "docs", "data", "requirements.txt", ".env.example"]
+    required = ["src", "tests", "docs", "data", "pyproject.toml", ".env.example"]
     missing = [p for p in required if not Path(p).exists()]
     if missing:
         fail(
             f"Project structure: missing {', '.join(missing)}",
-            "Did you clone the repo and `cd AIUpskillProject`?",
+            "Run it from the repo root.",
         )
     print("✅ Project structure: Valid")
 
@@ -122,8 +120,7 @@ def check_imports() -> None:
     except Exception as exc:
         fail(
             f"Import paths: cannot import `src` ({exc})",
-            "Make sure you ran `pip install -r requirements.txt` and that "
-            "the venv is active.",
+            "Run `uv sync`, then this script from the repo root with `uv run`.",
         )
     print("✅ Import paths: Working")
 
@@ -155,7 +152,7 @@ def check_litellm_completion(model: str) -> None:
 
 
 def main() -> None:
-    print("🔍 Verifying AI Upskill Project setup...\n")
+    print("🔍 Verifying AI News Agent setup...\n")
     check_python_version()
     check_venv()
     check_dependencies()
@@ -164,11 +161,10 @@ def main() -> None:
     check_imports()
     check_litellm_completion(model)
     print(
-        "\n🎉 Setup complete! Ready to start Milestone 1.\n\n"
+        "\n🎉 Setup complete!\n\n"
         "Next steps:\n"
-        "1. Read docs/architecture/overview.md\n"
-        "2. Start Milestone 1 tomorrow\n"
-        "3. Join Slack: #ai-upskill-cohort-[X]\n"
+        "1. Read docs/architecture.md\n"
+        "2. Run `uv run python -m src.complete_pipeline`\n"
     )
 
 
