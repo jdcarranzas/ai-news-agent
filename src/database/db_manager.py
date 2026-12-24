@@ -2,8 +2,8 @@
 
 Uses the standard-library ``sqlite3`` module and runs each operation in a
 worker thread (``asyncio.to_thread``), so callers get an async API without an
-extra dependency (the curriculum uses ``aiosqlite``, which isn't in
-``requirements.txt``).
+extra dependency (the curriculum uses ``aiosqlite``, which isn't a
+dependency of this project).
 """
 
 from __future__ import annotations

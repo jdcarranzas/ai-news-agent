@@ -62,7 +62,7 @@ unavailable the newsletter is still produced. Server-side exceptions come back
 as MCP `isError=True` results.
 
 **Database.** Standard-library `sqlite3` via `asyncio.to_thread` instead of
-`aiosqlite` (not in `requirements.txt`). Inserts are batched in one
+`aiosqlite` (not a dependency in `pyproject.toml`). Inserts are batched in one
 transaction with `INSERT OR IGNORE` (URL is `UNIQUE`); search uses SQL `LIKE`
 with `%`/`_` escaped (the curriculum loads 1,000 rows into Python and filters
 there); limits are clamped to 1-200. The filter agent's scores are written

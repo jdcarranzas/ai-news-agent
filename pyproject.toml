@@ -1,3 +1,27 @@
+[project]
+name = "ai-news-agent"
+version = "0.1.0"
+description = "Multi-agent pipeline that fetches tech news, keeps the AI/ML stories and writes a newsletter"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp==3.11.10",
+    "feedparser==6.0.11",
+    "beautifulsoup4==4.12.3",
+    "litellm==1.55.0",
+    "mcp==1.1.2",
+    "python-dotenv==1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "pytest-cov==6.0.0",
+    "ruff==0.8.4",
+    "pyright==1.1.414",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
@@ -25,11 +49,10 @@ exclude_lines = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
-# Keep `timezone.utc` / `asyncio.TimeoutError` so the code also runs on Python 3.10.
+# The code uses `timezone.utc` / `asyncio.TimeoutError`, valid spellings on every version.
 ignore = ["UP017", "UP041"]
 
 [tool.ruff.lint.per-file-ignores]

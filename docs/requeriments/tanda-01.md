@@ -1,6 +1,6 @@
 # Tanda 01 · AI News Agent adopta el estándar (perfil tool)
 
-**Estado:** borrador (2026-12-23). D1 y D2 esperan confirmación de Juan.
+**Estado:** en curso. D1 y D2 confirmadas por Juan el 2026-12-23.
 
 **Objetivo de la tanda:** al cerrarla, el repo tiene el `ci.yml` corto que llama a `python.yml@v1` con `profile: tool`, pasa los gates y publica
 un `portfolio-metrics.json` válido. Con eso la ficha del portafolio cambia sus datos de ejemplo (pipeline y duraciones) por datos reales. **El
@@ -29,9 +29,9 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
 
 ## Decisiones
 
-- **D1 · Repo nuevo, privado y sin historial (por confirmar).** Propuesta: `jdcarranzas/ai-news-agent`. Sigue privado hasta tener el permiso de
+- **D1 · Repo nuevo, privado y sin historial (confirmada).** `jdcarranzas/ai-news-agent`. Sigue privado hasta tener el permiso de
   Blend; publicarlo lo decide y lo hace Juan.
-- **D2 · El material del curso no entra al repo (por confirmar).** `docs/curriculum/`, `docs/milestones/` y `docs/architecture/overview.md` son de
+- **D2 · El material del curso no entra al repo (confirmada).** `docs/curriculum/`, `docs/milestones/` y `docs/architecture/overview.md` son de
   Blend. Se quedan en la carpeta local, ignorados por `.git/info/exclude`. El crédito a BLEND360 se mantiene en el README.
 - **D3 · Las pruebas en vivo no corren en CI.** Hay 4 marcadas `network` y 4 `llm`. Las `network` se saltan solas cuando no hay red, pero en
   GitHub Actions sí la hay: llamarían a Hacker News y GitHub en cada PR, y una caída ajena pondría el CI en rojo. Por eso el contrato dirá
@@ -48,18 +48,18 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
 **Como** dueño del portafolio, **quiero** un repo mío, limpio y con entorno reproducible, **para** poder ponerle CI.
 
 **Criterios de aceptación**
-- [ ] `git status --ignored` muestra como ignorado el material de D2 y cualquier `.env` **antes** del primer commit.
-- [ ] Repo **privado** creado con `gh`, con el nombre de D1. El primer commit es el estado actual, sin cambios, más `docs/requeriments/`.
-- [ ] `.gitattributes` con `* text=auto eol=lf`.
-- [ ] `CLAUDE.md` corto: qué es, perfil **tool**, comandos y la regla "ningún test llama a un LLM real".
-- [ ] `pyproject.toml` con `[project]`, `requires-python = ">=3.12"`, las mismas versiones de `requirements.txt` y pytest, ruff y pyright en el grupo
+- [x] `git status --ignored` muestra como ignorado el material de D2 y cualquier `.env` **antes** del primer commit.
+- [x] Repo **privado** creado con `gh`, con el nombre de D1. El primer commit es el estado actual, sin cambios, más `docs/requeriments/`.
+- [x] `.gitattributes` con `* text=auto eol=lf`.
+- [x] `CLAUDE.md` corto: qué es, perfil **tool**, comandos y la regla "ningún test llama a un LLM real".
+- [x] `pyproject.toml` con `[project]`, `requires-python = ">=3.12"`, las mismas versiones de `requirements.txt` y pytest, ruff y pyright en el grupo
       `dev`; `uv.lock` versionado. Se borra `requirements.txt` y se actualizan los que lo citan: README, `docs/deployment.md`,
       `scripts/verify_setup.py`, `db_manager.py` y `docs/mcp-pipeline-design.md`.
-- [ ] README en inglés con **What it is · Why · How to run · How it's tested · Project status**; pasa `check_readme.py`. Conserva el
+- [x] README en inglés con **What it is · Why · How to run · How it's tested · Project status**; pasa `check_readme.py`. Conserva el
       crédito a BLEND360 y dice 232 tests más 8 en vivo opcionales.
-- [ ] Sin enlaces al material de D2 ni la mención al Slack del curso (`scripts/verify_setup.py`). Enlaces relativos: 0 rotos.
-- [ ] `scripts/verify_setup.py` pasa `ruff format --check .` y `ruff check .`.
-- [ ] gitleaks sin hallazgos.
+- [x] Sin enlaces al material de D2 ni la mención al Slack del curso (`scripts/verify_setup.py`). Enlaces relativos: 0 rotos.
+- [x] `scripts/verify_setup.py` pasa `ruff format --check .` y `ruff check .`.
+- [x] gitleaks sin hallazgos.
 
 **Fuera de alcance:** reescribir los documentos de diseño, los de `docs/pr/` o subir versiones de dependencias. **Depende de:** D1 y D2.
 

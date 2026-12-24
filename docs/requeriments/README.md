@@ -5,6 +5,6 @@ ajusta el `CLAUDE.md` con lo aprendido.
 
 | Tanda | Tema | Estado |
 |---|---|---|
-| [01](tanda-01.md) | CI con `ci-standard@v1` y contrato de métricas para la ficha (AN-01 a AN-03) | borrador (2026-12-23), por aprobar |
+| [01](tanda-01.md) | CI con `ci-standard@v1` y contrato de métricas para la ficha (AN-01 a AN-03) | en curso (aprobada el 2026-12-23) |
 
 En los otros repos esta carpeta se llama `docs/historias/`; aquí es `docs/requeriments/` por decisión de Juan.
