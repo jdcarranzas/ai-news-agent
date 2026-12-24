@@ -1,0 +1,313 @@
+{
+  "description": "Golden dataset for the NewsFilterAgent (is this article relevant to AI/ML engineers?)",
+  "version": "2.0",
+  "created": "2026-10-20",
+  "labeling_notes": [
+    "expected_relevant follows the agent's own rule: relevant only if expected_score >= 6.",
+    "Ids 1-10 come from the curriculum; 11-20 are real titles fetched by this project (HN items often have no summary); 21-30 add regulation, hardware, applied-AI borderlines and keyword traps.",
+    "16 relevant / 14 not relevant; difficulty: easy / medium / hard.",
+    "Avoid copying the agent prompt's few-shot examples here: that would test memorisation, not generalisation (ids 1-2 overlap because they are the curriculum's own cases)."
+  ],
+  "test_cases": [
+    {
+      "id": 1,
+      "title": "GPT-4 Released by OpenAI",
+      "summary": "OpenAI announces GPT-4, their most advanced language model with improved reasoning and multimodal capabilities.",
+      "expected_relevant": true,
+      "expected_score": 10,
+      "reason": "Core AI/ML development",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 2,
+      "title": "New JavaScript Framework Released",
+      "summary": "Vue.js 4 brings improved performance and better TypeScript support.",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Web development, not AI",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 3,
+      "title": "Machine Learning in Healthcare Breakthrough",
+      "summary": "Researchers use deep learning to predict disease outcomes with 95% accuracy.",
+      "expected_relevant": true,
+      "expected_score": 9,
+      "reason": "ML application in important domain",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 4,
+      "title": "Docker 25 Released",
+      "summary": "Container platform adds new features for developers.",
+      "expected_relevant": false,
+      "expected_score": 2,
+      "reason": "DevOps, not directly AI",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 5,
+      "title": "Stable Diffusion 3.0 Improves Image Generation",
+      "summary": "New version of text-to-image model produces more realistic results.",
+      "expected_relevant": true,
+      "expected_score": 10,
+      "reason": "Core AI/generative models",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 6,
+      "title": "PostgreSQL 16 Features",
+      "summary": "Database adds JSON improvements and performance enhancements.",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Database, not AI",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 7,
+      "title": "Neural Network Optimizes Traffic Flow",
+      "summary": "City implements AI system to reduce congestion by 30%.",
+      "expected_relevant": true,
+      "expected_score": 8,
+      "reason": "AI application in real-world problem",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 8,
+      "title": "Recipe for Perfect Pizza Dough",
+      "summary": "Chef shares secret technique for crispy crust.",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Food/cooking, not AI",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 9,
+      "title": "Transformer Architecture Explained",
+      "summary": "Deep dive into attention mechanisms and self-attention in modern NLP models.",
+      "expected_relevant": true,
+      "expected_score": 9,
+      "reason": "Core AI/ML architecture",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 10,
+      "title": "AI Ethics Guidelines Published",
+      "summary": "Organization releases framework for responsible AI development.",
+      "expected_relevant": true,
+      "expected_score": 7,
+      "reason": "AI governance and ethics",
+      "difficulty": "easy",
+      "origin": "curriculum"
+    },
+    {
+      "id": 11,
+      "title": "DeepSeek just open-sourced its inference engine",
+      "summary": "",
+      "expected_relevant": true,
+      "expected_score": 8,
+      "reason": "Open-source LLM inference software",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 12,
+      "title": "Voxtral 3",
+      "summary": "Mistral releases a new open-weight speech recognition and understanding model.",
+      "expected_relevant": true,
+      "expected_score": 8,
+      "reason": "New AI speech model",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 13,
+      "title": "Publish fake stats, get cited in LLMs",
+      "summary": "",
+      "expected_relevant": true,
+      "expected_score": 6,
+      "reason": "How LLMs absorb and repeat web misinformation (AI behaviour/safety)",
+      "difficulty": "hard",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 14,
+      "title": "vllm-project/vllm",
+      "summary": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "expected_relevant": true,
+      "expected_score": 8,
+      "reason": "LLM serving infrastructure (GitHub Trending)",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 15,
+      "title": "msitarzewski/agency-agents",
+      "summary": "A collection of specialized AI agent personas for coding assistants",
+      "expected_relevant": true,
+      "expected_score": 7,
+      "reason": "AI agent tooling (GitHub Trending)",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 16,
+      "title": "EMudhra Intermediate CA Compromise",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "PKI/security incident, no AI",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 17,
+      "title": "Facebook now charging to post more than 2 links a month",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Social media policy, no AI",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 18,
+      "title": "Tsrs: A Port of TypeScript to Rust",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Compilers/languages, no AI",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 19,
+      "title": "Triplet of 'ghostly' galaxies hints at what dark matter is and isn't",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Astrophysics, no AI",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 20,
+      "title": "How I got over 300 Tor exit nodes removed",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Network security, no AI",
+      "difficulty": "medium",
+      "origin": "real-fetch"
+    },
+    {
+      "id": 21,
+      "title": "EU AI Act obligations for general-purpose models take effect",
+      "summary": "Providers of large models must now publish training-data summaries and risk assessments.",
+      "expected_relevant": true,
+      "expected_score": 7,
+      "reason": "AI regulation",
+      "difficulty": "medium",
+      "origin": "extra"
+    },
+    {
+      "id": 22,
+      "title": "Nvidia unveils new GPU built for training trillion-parameter models",
+      "summary": "",
+      "expected_relevant": true,
+      "expected_score": 7,
+      "reason": "AI hardware",
+      "difficulty": "medium",
+      "origin": "extra"
+    },
+    {
+      "id": 23,
+      "title": "Email client adds on-device AI to draft replies",
+      "summary": "The feature runs a small language model locally on the laptop.",
+      "expected_relevant": true,
+      "expected_score": 6,
+      "reason": "Applied AI feature in a mainstream product (borderline)",
+      "difficulty": "hard",
+      "origin": "extra"
+    },
+    {
+      "id": 24,
+      "title": "Reinforcement learning agent sets new speedrun record",
+      "summary": "Researchers trained the agent with self-play for two weeks.",
+      "expected_relevant": true,
+      "expected_score": 8,
+      "reason": "Reinforcement learning",
+      "difficulty": "medium",
+      "origin": "extra"
+    },
+    {
+      "id": 25,
+      "title": "Researchers find a cheaper way to fine-tune small language models",
+      "summary": "",
+      "expected_relevant": true,
+      "expected_score": 9,
+      "reason": "LLM training research, title only",
+      "difficulty": "medium",
+      "origin": "extra"
+    },
+    {
+      "id": 26,
+      "title": "Kubernetes 1.32 improves autoscaling",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 2,
+      "reason": "DevOps",
+      "difficulty": "easy",
+      "origin": "extra"
+    },
+    {
+      "id": 27,
+      "title": "Rust compiler gets 20% faster thanks to new incremental caching",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Compilers, no AI",
+      "difficulty": "easy",
+      "origin": "extra"
+    },
+    {
+      "id": 28,
+      "title": "Show HN: A spreadsheet for tracking my Spanish vocabulary",
+      "summary": "",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Personal tool, no AI",
+      "difficulty": "easy",
+      "origin": "extra"
+    },
+    {
+      "id": 29,
+      "title": "AI (artificial insemination) adoption grows among dairy farmers",
+      "summary": "Veterinary study tracks breeding outcomes across 300 farms.",
+      "expected_relevant": false,
+      "expected_score": 1,
+      "reason": "Keyword trap: 'AI' here is agriculture, not artificial intelligence",
+      "difficulty": "hard",
+      "origin": "extra"
+    },
+    {
+      "id": 30,
+      "title": "Logistics startup raises $20M for its 'AI-ready' routing platform",
+      "summary": "Funding will expand sales teams in Europe; product is a classic route-optimisation SaaS.",
+      "expected_relevant": false,
+      "expected_score": 4,
+      "reason": "AI used as a buzzword; story is about funding (borderline)",
+      "difficulty": "hard",
+      "origin": "extra"
+    }
+  ]
+}
