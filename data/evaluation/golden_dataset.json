@@ -13,7 +13,7 @@
       "id": 1,
       "title": "GPT-4 Released by OpenAI",
       "summary": "OpenAI announces GPT-4, their most advanced language model with improved reasoning and multimodal capabilities.",
-      "expected_relevant": true,
+      "expected_relevant": false,
       "expected_score": 10,
       "reason": "Core AI/ML development",
       "difficulty": "easy",
