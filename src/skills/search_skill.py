@@ -127,7 +127,8 @@ class SearchSkill:
             result = await asyncio.wait_for(
                 self._session.call_tool(name, arguments), self.timeout_seconds
             )
-            text = result.content[0].text if result.content else ""
+            # database_server only returns TextContent.
+            text = result.content[0].text if result.content else ""  # type: ignore[union-attr]
             if result.isError:
                 return {"success": False, "error": text or "tool error"}
             return {"success": True, "data": json.loads(text)}

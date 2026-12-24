@@ -16,7 +16,7 @@ HN API · HN RSS · GitHub Trending ─► SQLite ─► NewsFilterAgent ─► 
 - 🔧 **Function calling**: safe AST calculator + (mock) web search
 - 🔌 **MCP**: SQLite database server (`query_articles`, `search_articles`, `get_sources`) used by a reusable `SearchSkill`
 - 📊 **Evaluation**: 30-case golden dataset, accuracy / precision / recall / F1, score MAE
-- ✅ **232 tests, 98 % line coverage**, none of them calls a real LLM or the network (8 more live tests are optional)
+- ✅ **236 tests, 98 % line coverage**, none of them calls a real LLM or the network (8 more live tests are optional)
 
 ## Why
 
@@ -71,11 +71,17 @@ Outputs:
 ## How it's tested
 
 ```bash
-uv run pytest -m "not network and not llm"   # 232 tests: no network, no API cost
-uv run pytest -m network                     # 4 live tests against Hacker News and GitHub (skipped when offline)
-uv run pytest -m llm                         # 4 tiny real LLM calls (skipped without a model and key)
-uv run ruff check . && uv run ruff format --check .
+just check                 # same gates as CI: hygiene, format, lint, types, test, regression
+uv run pytest              # 236 tests: no network, no API cost
+uv run pytest -m network   # 4 live tests against Hacker News and GitHub (skipped when offline)
+uv run pytest -m llm       # 4 tiny real LLM calls (skipped without a model and key)
 ```
+
+`just check` needs [just](https://just.systems/) and a running Docker (for gitleaks). Live tests are left out by default,
+so CI never depends on another service.
+
+`just regression` recomputes the metrics below from the recorded judgments and fails if the metrics code or the golden set
+changed. It does not call the model, so it cannot tell whether a new prompt or model is worse: that needs a new evaluation.
 
 ### Evaluation
 
