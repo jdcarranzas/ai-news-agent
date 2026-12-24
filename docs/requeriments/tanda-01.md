@@ -1,12 +1,12 @@
 # Tanda 01 · AI News Agent adopta el estándar (perfil tool)
 
-**Estado:** en curso. D1 y D2 confirmadas por Juan el 2026-12-23.
+**Estado:** AN-01 a AN-03 fusionadas (`ff5c736`). AN-04 aprobada e implementada: la tanda se cierra al fusionar su PR.
 
 **Objetivo de la tanda:** al cerrarla, el repo tiene el `ci.yml` corto que llama a `python.yml@v1` con `profile: tool`, pasa los gates y publica
 un `portfolio-metrics.json` válido. Con eso la ficha del portafolio cambia sus datos de ejemplo (pipeline y duraciones) por datos reales. **El
 agente no cambia de comportamiento:** mismos prompts, mismo modelo, mismas salidas.
 
-Orden obligatorio: AN-01 → AN-02 → AN-03.
+Orden obligatorio: AN-01 → AN-02 → AN-03 → AN-04.
 
 ## Línea base
 
@@ -29,8 +29,7 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
 
 ## Decisiones
 
-- **D1 · Repo nuevo, privado y sin historial (confirmada).** `jdcarranzas/ai-news-agent`. Sigue privado hasta tener el permiso de
-  Blend; publicarlo lo decide y lo hace Juan.
+- **D1 · Repo nuevo y sin historial (confirmada).** `jdcarranzas/ai-news-agent`. Se creó privado; es **público desde el 2026-12-23**.
 - **D2 · El material del curso no entra al repo (confirmada).** `docs/curriculum/`, `docs/milestones/` y `docs/architecture/overview.md` son de
   Blend. Se quedan en la carpeta local, ignorados por `.git/info/exclude`. El crédito a BLEND360 se mantiene en el README.
 - **D3 · Las pruebas en vivo no corren en CI.** Hay 4 marcadas `network` y 4 `llm`. Las `network` se saltan solas cuando no hay red, pero en
@@ -40,6 +39,8 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
   2026-10-20) y recalcula las métricas. Atrapa un cambio en las métricas o en el golden set. **No** detecta que un prompt o un modelo nuevo
   empeore el filtro; eso exige una corrida con LLM, que el estándar deja fuera de CI.
 - **D5 · Sin secretos en CI.** Ningún gate necesita una clave de proveedor. No se crea ninguna en GitHub.
+- **D6 · Sí se lanzan runs para medir la duración (pedido de Juan, 2026-12-23).** Reemplaza el criterio de AN-03 que lo prohibía. Los runs repetidos
+  corren sobre el mismo commit: miden cuánto varía el runner de GitHub, no cómo evolucionó el proyecto, y la ficha lo dice.
 
 ---
 
@@ -129,7 +130,7 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
       `extra.recorded_eval`. Un número distinto se explica en el PR.
 - [x] El gate frena de verdad: en una rama desechable, cambiar una etiqueta del golden set hace fallar el CI y `build` no corre. Se
       enlaza el run y la rama se borra.
-- [ ] Tras fusionar, el run de `main` queda en verde.
+- [x] Tras fusionar, el run de `main` queda en verde (run 51507855760).
 - [x] El PR deja lo que la ficha necesita:
 
       | Mosaico de la ficha | Hoy | Sale de |
@@ -141,7 +142,7 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
       | Pipeline | datos de ejemplo | API de Actions: jobs del último run de `main` |
       | Distribución de duraciones | datos de ejemplo (30 runs) | API de Actions: todos los runs en verde, con su número real |
 
-- [x] La distribución usa los runs que haya, aunque sean pocos. No se lanzan runs solo para llenarla.
+- [x] La distribución usa los runs que haya, aunque sean pocos. No se lanzan runs solo para llenarla. (Reemplazado por D6 y AN-04.)
 - [x] Si hizo falta cambiar `ci-standard`, **se para y se propone**: ese cambio va en otra sesión y otro repo.
 
 **Fuera de alcance:** el cron de la página que lee el contrato (va en el repo de la página), editar la ficha en el lienzo y correr la
@@ -149,10 +150,53 @@ evaluación con un LLM real. **Depende de:** AN-02.
 
 ---
 
+## AN-04 · Doce runs para la distribución de duraciones
+
+**Como** dueño del portafolio, **quiero** unos 12 runs en verde, **para** que la ficha muestre una distribución y no tres barras.
+
+**De dónde salen los 12**
+
+| Runs | Cantidad | Acumulado |
+|---|---|---|
+| En verde hoy: dos del PR #3 y uno de `main` (5:08, 4:29 y 4:41) | 3 | 3 |
+| Lanzados a mano sobre `main` (`ff5c736`) | 7 | 10 |
+| El PR de esta historia y su fusión | 2 | 12 |
+
+**Criterios de aceptación**
+- [x] La rama `an-04-duraciones` sale de `origin/main` actualizado y conserva este borrador, que está sin commit en la carpeta. **No se sube
+      nada** hasta terminar los 7 runs, para que `main` no cambie entre uno y otro.
+- [x] Se lanzan 7 runs con `gh workflow run ci.yml --ref main`, **uno a la vez**: el siguiente empieza cuando termina el anterior. Son unos 35
+      minutos en total. No se usa `gh run rerun`, porque reemplaza los tiempos del run original en lugar de crear uno nuevo.
+- [x] Los 7 corren sobre `ff5c736`; se comprueba en `headSha`.
+- [x] Un run que falle no se borra ni se repite en silencio: se anota con su causa. Si falla un gate de código (de `format` a `regression`), **se
+      para y se reporta**, porque el mismo commit ya había pasado. Si la causa es ajena (red o runner), se lanza otro para completar.
+- [x] Ningún run se descarta por lento o por rápido.
+- [x] `docs/portfolio/ci-runs.json`, generado desde la API de Actions y no escrito a mano: un registro por run terminado, también los fallidos, con
+      `id`, `event`, `head_sha`, `conclusion`, `started_at`, `duration_s` y los segundos de cada job. `duration_s` es `updated_at` menos
+      `run_started_at`, igual que en las cifras actuales de la ficha: 308, 269 y 281 s.
+- [x] El PR trae la tabla de runs, la mediana, el mínimo y el máximo. Sin intervalo del 90 %: con 12 datos, sus extremos serían casi el mínimo y
+      el máximo.
+- [x] El mismo PR cierra los pendientes de la tanda: marca la casilla de `main` en verde de AN-03 (run 51507855760), corrige en D1 que el repo
+      es público desde el 2026-12-23 y actualiza el estado aquí y en el `README.md` de esta carpeta.
+- [ ] Todo va en un solo push, y el PR se fusiona cuando su run esté en verde. Un push extra suma un run: se cuenta igual, y el total puede
+      pasar de 12.
+- [ ] Al terminar hay al menos 12 runs en verde. El JSON llega hasta el run 10, porque los dos últimos ocurren después de escribirlo; la ficha
+      toma esos dos de la API.
+
+Las dos casillas abiertas solo se pueden comprobar después de fusionar.
+
+**Para la ficha:** 12 barras en orden, mediana y rango, y una nota en inglés: `7 of these are repeats of the same commit, to measure the runner`.
+El run que falló a propósito (AN-03) sigue contado aparte.
+
+**Fuera de alcance:** cambiar `ci.yml`, un `schedule` que acumule runs, el cron de la página y editar la ficha en el lienzo. **Depende de:**
+AN-03 fusionada.
+
+---
+
 ## Al cerrar la tanda
 
 - Resumen en el PR de AN-03: gates, tiempo por job, contrato publicado y hallazgos.
 - Con ese resumen se actualiza la ficha en el lienzo y se quita `sample data`.
-- Mientras el repo sea privado, leer sus runs y su contrato exige un token; la página no podrá hacerlo sin credenciales.
+- El repo ya es público: sus runs se leen de la API sin credenciales. Descargar el artefacto del contrato sigue exigiendo un token.
 - No se escribe la tanda 02 sin hablarlo. Candidatas: evaluación con LLM real en un workflow manual (`workflow_dispatch`, con la clave como
   secreto), actualizar `litellm` y `mcp`, y pyright estricto.
