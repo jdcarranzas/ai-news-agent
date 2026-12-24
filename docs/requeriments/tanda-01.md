@@ -103,7 +103,7 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
 **Como** dueño del portafolio, **quiero** el mismo pipeline que los otros repos, **para** que la ficha muestre datos reales y no de ejemplo.
 
 **Criterios de aceptación**
-- [ ] `.github/workflows/ci.yml` es exactamente este:
+- [x] `.github/workflows/ci.yml` es exactamente este:
 
       ```yaml
       # Gates de ci-standard (STANDARD.md §3), perfil tool. En local: `just check`.
@@ -124,13 +124,13 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
           secrets: inherit
       ```
 
-- [ ] El run del PR pasa los gates 1–8 (`scan` puede quedar en aviso) y `metrics`; `publish` sale omitido, como en todo repo tool.
-- [ ] El artefacto `portfolio-metrics` es válido y trae `quality.tests` = 232, `quality.coverage` ≈ 0.98, `image`, las 5 `evals` y
+- [x] El run del PR pasa los gates 1–8 (`scan` puede quedar en aviso) y `metrics`; `publish` sale omitido, como en todo repo tool.
+- [x] El artefacto `portfolio-metrics` es válido y trae `quality.tests` = 232 (son 236 con los 4 de la regresión), `quality.coverage` ≈ 0.98, `image`, las 5 `evals` y
       `extra.recorded_eval`. Un número distinto se explica en el PR.
-- [ ] El gate frena de verdad: en una rama desechable, cambiar una etiqueta del golden set hace fallar el CI y `build` no corre. Se
+- [x] El gate frena de verdad: en una rama desechable, cambiar una etiqueta del golden set hace fallar el CI y `build` no corre. Se
       enlaza el run y la rama se borra.
 - [ ] Tras fusionar, el run de `main` queda en verde.
-- [ ] El PR deja lo que la ficha necesita:
+- [x] El PR deja lo que la ficha necesita:
 
       | Mosaico de la ficha | Hoy | Sale de |
       |---|---|---|
@@ -141,8 +141,8 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
       | Pipeline | datos de ejemplo | API de Actions: jobs del último run de `main` |
       | Distribución de duraciones | datos de ejemplo (30 runs) | API de Actions: todos los runs en verde, con su número real |
 
-- [ ] La distribución usa los runs que haya, aunque sean pocos. No se lanzan runs solo para llenarla.
-- [ ] Si hizo falta cambiar `ci-standard`, **se para y se propone**: ese cambio va en otra sesión y otro repo.
+- [x] La distribución usa los runs que haya, aunque sean pocos. No se lanzan runs solo para llenarla.
+- [x] Si hizo falta cambiar `ci-standard`, **se para y se propone**: ese cambio va en otra sesión y otro repo.
 
 **Fuera de alcance:** el cron de la página que lee el contrato (va en el repo de la página), editar la ficha en el lienzo y correr la
 evaluación con un LLM real. **Depende de:** AN-02.
