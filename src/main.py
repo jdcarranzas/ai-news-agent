@@ -65,7 +65,8 @@ async def main() -> int:
     sources = sorted({a.source for a in articles})
     print("\n" + "=" * 60)
     print(f"✅ Success! Fetched {len(articles)} articles from: {', '.join(sources)}")
-    print(f"📁 Saved to: {orchestrator.storage.base_path}")
+    # build_orchestrator() always injects a MarkdownStorage, which has base_path.
+    print(f"📁 Saved to: {orchestrator.storage.base_path}")  # type: ignore[attr-defined]
     print("=" * 60)
     return 0
 

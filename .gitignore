@@ -224,3 +224,7 @@ data/articles/
 data/context/
 data/output/
 data/*.db
+
+# Written by `just`
+.ci-standard/
+metrics.extra.json

@@ -8,8 +8,9 @@ newsletter. Perfil de calidad: **tool** (`ci-standard`).
 | Comando | Qué hace |
 |---|---|
 | `uv sync` | Entorno desde `uv.lock` |
-| `uv run pytest -m "not network and not llm"` | Los 232 tests sin red ni LLM |
-| `uv run ruff check . && uv run ruff format --check .` | Lint y formato |
+| `just check` | Lo mismo que CI, etapas 1–6 (necesita Docker abierto, por gitleaks) |
+| `just test` | Los 236 tests sin red ni LLM, cobertura ≥ 90 % |
+| `just regression` | Recalcula las métricas de la evaluación grabada; no llama al modelo |
 | `uv run python -m src.complete_pipeline` | Pipeline completo (gasta tokens) |
 
 ## Reglas

@@ -70,16 +70,16 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
 **Como** desarrollador, **quiero** un comando que corra lo mismo que el CI, **para** saber antes del push si algo se rompe.
 
 **Criterios de aceptación**
-- [ ] `justfile` con `check` = `hygiene format lint types test regression`; corre igual en Windows y Linux.
-- [ ] pyright básico sobre `src/`: 0 errores. Se corrigen los 17 sin cambiar comportamiento; cada `# type: ignore` lleva su motivo.
-- [ ] `addopts = "-m 'not network and not llm'"` en `pyproject.toml`: `pytest` recoge 232 de 240. `pytest -m llm` y `pytest -m network` siguen
+- [x] `justfile` con `check` = `hygiene format lint types test regression`; corre igual en Windows y Linux.
+- [x] pyright básico sobre `src/`: 0 errores. Se corrigen los 17 sin cambiar comportamiento; cada `# type: ignore` lleva su motivo.
+- [x] `addopts = "-m 'not network and not llm'"` en `pyproject.toml`: `pytest` recoge 232 de 240 (236 de 244 con los 4 de la regresión). `pytest -m llm` y `pytest -m network` siguen
       recogiendo 4 cada uno, y el README lo explica.
-- [ ] `test` exige cobertura ≥ 90 % (hoy 98,1 %).
-- [ ] `regression` (D4), sin red ni claves:
+- [x] `test` exige cobertura ≥ 90 % (hoy 98,1 %).
+- [x] `regression` (D4), sin red ni claves:
   - cada juicio guardado coincide con el golden set en título, etiqueta y puntaje esperado (hoy, 30 de 30);
   - las métricas recalculadas con `FilterEvaluator.calculate_metrics` son iguales a las guardadas (hoy lo son);
   - termina con error si algo difiere, y un test lo demuestra con un reporte alterado.
-- [ ] `regression` escribe `metrics.extra.json` (ignorado por git), con los valores tomados del reporte y no escritos a mano:
+- [x] `regression` escribe `metrics.extra.json` (ignorado por git), con los valores tomados del reporte y no escritos a mano:
 
       | Clave | Contenido | Hoy |
       |---|---|---|
@@ -88,10 +88,10 @@ Los 17 errores de pyright: 13 en `src/agents/base_agent.py`, 2 en `src/skills/se
       | `extra.recorded_eval` | modelo, fecha, casos y umbral | gpt-4.1-nano · 2026-10-20 · 30 · 6 |
 
       El `dataset` de cada eval dice que es una corrida grabada, con su fecha y su modelo.
-- [ ] `Dockerfile` multi-stage, base `python:3.12-slim` y uv por **digest**, usuario no root, `.dockerignore` sin `.env` ni `data/*.db`. El
+- [x] `Dockerfile` multi-stage, base `python:3.12-slim` y uv por **digest**, usuario no root, `.dockerignore` sin `.env` ni `data/*.db`. El
       contenedor corre `python -m src.complete_pipeline --help`, puede escribir en `data/` y arranca el servidor MCP.
-- [ ] El ejemplo de Docker en `docs/deployment.md` usa ese `Dockerfile`.
-- [ ] Trivy local: el PR lista las críticas corregibles. En perfil tool solo son aviso; `litellm` 1.55.0 y `mcp` 1.1.2 son versiones viejas, así que
+- [x] El ejemplo de Docker en `docs/deployment.md` usa ese `Dockerfile`.
+- [x] Trivy local: el PR lista las críticas corregibles. En perfil tool solo son aviso; `litellm` 1.55.0 y `mcp` 1.1.2 son versiones viejas, así que
       puede haberlas.
 
 **Fuera de alcance:** pyright estricto, partir `run_complete_pipeline`, actualizar dependencias. **Depende de:** AN-01.

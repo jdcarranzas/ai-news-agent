@@ -49,20 +49,14 @@ result (no articles file, every LLM call failed) — schedulers can alert on it.
 
 ## Docker (optional)
 
-```dockerfile
-FROM python:3.12-slim
-WORKDIR /app
-RUN pip install --no-cache-dir uv
-COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev
-COPY . .
-CMD ["/app/.venv/bin/python", "-m", "src.complete_pipeline"]
-```
+The [`Dockerfile`](../Dockerfile) builds a multi-stage image that runs as a non-root user (uid 10001):
 
 ```bash
 docker build -t ai-news-agent .
 docker run --env-file .env -v "$(pwd)/data:/app/data" ai-news-agent
 ```
+
+On Linux, the mounted `data/` must be writable by uid 10001 (or add `--user "$(id -u)"`).
 
 ## Monitoring
 

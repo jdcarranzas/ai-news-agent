@@ -24,6 +24,8 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Live tests run only on request: `pytest -m network`, `pytest -m llm` (the last -m wins).
+addopts = "-m 'not network and not llm'"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = [
@@ -46,6 +48,12 @@ exclude_lines = [
     "pragma: no cover",
     "if __name__ == .__main__.:",
 ]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "basic"
+# Same platform as CI; otherwise the `win32` branches are only checked on Windows.
+pythonPlatform = "Linux"
 
 [tool.ruff]
 line-length = 100

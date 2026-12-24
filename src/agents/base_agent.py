@@ -182,7 +182,8 @@ class BaseAgent(ABC):
             kwargs["tools"] = tools
         return kwargs
 
-    def _complete(self, messages, tools=None):
+    # Any: LiteLLM's return type also covers streaming, which these agents never use.
+    def _complete(self, messages, tools=None) -> Any:
         try:
             response = litellm.completion(**self._completion_kwargs(messages, tools))
         except Exception as exc:  # litellm raises many provider-specific types
@@ -190,7 +191,7 @@ class BaseAgent(ABC):
         self._track_usage(response)
         return response
 
-    async def _acomplete(self, messages, tools=None):
+    async def _acomplete(self, messages, tools=None) -> Any:
         try:
             response = await litellm.acompletion(**self._completion_kwargs(messages, tools))
         except Exception as exc:
@@ -233,7 +234,7 @@ class BaseAgent(ABC):
             "content": json.dumps(result, default=str),
         }
 
-    def _prepare_tool(self, call) -> tuple[Callable[..., Any] | None, dict[str, Any] | str]:
+    def _prepare_tool(self, call) -> tuple[Callable[..., Any] | None, Any]:
         """Return (function, kwargs) or (None, error message)."""
         name = call.function.name
         function = self.tool_functions.get(name)
