@@ -1,0 +1,222 @@
+[
+  {
+    "id": 51503763683,
+    "event": "pull_request",
+    "head_sha": "29a543a1b4f89e4f933e6d96dfab08a818f426b3",
+    "conclusion": "success",
+    "started_at": "2026-12-24T03:49:51Z",
+    "duration_s": 308,
+    "jobs": {
+      "hygiene": 9,
+      "format": 12,
+      "lint": 12,
+      "types": 18,
+      "test": 45,
+      "regression": 14,
+      "build": 67,
+      "scan": 32,
+      "metrics": 16,
+      "publish": null
+    }
+  },
+  {
+    "id": 51503769476,
+    "event": "pull_request",
+    "head_sha": "c519ffa115feae2abb6b2103aa8fd509f164d57b",
+    "conclusion": "failure",
+    "started_at": "2026-12-24T03:49:53Z",
+    "duration_s": 174,
+    "jobs": {
+      "hygiene": 8,
+      "format": 12,
+      "lint": 10,
+      "types": 17,
+      "test": 48,
+      "regression": null,
+      "metrics": 16,
+      "build": null,
+      "scan": null,
+      "publish": null
+    }
+  },
+  {
+    "id": 51504600739,
+    "event": "pull_request",
+    "head_sha": "23559c386c22577285086860ec0898e9eb8de801",
+    "conclusion": "success",
+    "started_at": "2026-12-24T03:55:45Z",
+    "duration_s": 269,
+    "jobs": {
+      "hygiene": 7,
+      "format": 13,
+      "lint": 10,
+      "types": 19,
+      "test": 45,
+      "regression": 17,
+      "build": 35,
+      "scan": 36,
+      "metrics": 14,
+      "publish": null
+    }
+  },
+  {
+    "id": 51507855760,
+    "event": "push",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:18:13Z",
+    "duration_s": 281,
+    "jobs": {
+      "hygiene": 5,
+      "format": 13,
+      "lint": 9,
+      "types": 14,
+      "test": 46,
+      "regression": 17,
+      "build": 59,
+      "scan": 24,
+      "metrics": 14,
+      "publish": null
+    }
+  },
+  {
+    "id": 51509691464,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:30:58Z",
+    "duration_s": 242,
+    "jobs": {
+      "hygiene": 5,
+      "format": 8,
+      "lint": 12,
+      "types": 15,
+      "test": 42,
+      "regression": 14,
+      "build": 30,
+      "scan": 18,
+      "metrics": 17,
+      "publish": null
+    }
+  },
+  {
+    "id": 51510325007,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:35:18Z",
+    "duration_s": 257,
+    "jobs": {
+      "hygiene": 6,
+      "format": 8,
+      "lint": 13,
+      "types": 16,
+      "test": 38,
+      "regression": 19,
+      "build": 26,
+      "scan": 12,
+      "metrics": 12,
+      "publish": null
+    }
+  },
+  {
+    "id": 51510969500,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:39:54Z",
+    "duration_s": 206,
+    "jobs": {
+      "hygiene": 5,
+      "format": 8,
+      "lint": 12,
+      "types": 14,
+      "test": 40,
+      "regression": 14,
+      "build": 27,
+      "scan": 12,
+      "metrics": 11,
+      "publish": null
+    }
+  },
+  {
+    "id": 51511475945,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:43:28Z",
+    "duration_s": 223,
+    "jobs": {
+      "hygiene": 7,
+      "format": 11,
+      "lint": 9,
+      "types": 15,
+      "test": 40,
+      "regression": 15,
+      "build": 27,
+      "scan": 13,
+      "metrics": 10,
+      "publish": null
+    }
+  },
+  {
+    "id": 51512017712,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:47:17Z",
+    "duration_s": 244,
+    "jobs": {
+      "hygiene": 9,
+      "format": 7,
+      "lint": 9,
+      "types": 18,
+      "test": 42,
+      "regression": 17,
+      "build": 29,
+      "scan": 11,
+      "metrics": 16,
+      "publish": null
+    }
+  },
+  {
+    "id": 51512623430,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:51:37Z",
+    "duration_s": 253,
+    "jobs": {
+      "hygiene": 7,
+      "format": 11,
+      "lint": 13,
+      "types": 11,
+      "test": 38,
+      "regression": 18,
+      "build": 32,
+      "scan": 12,
+      "metrics": 16,
+      "publish": null
+    }
+  },
+  {
+    "id": 51513231700,
+    "event": "workflow_dispatch",
+    "head_sha": "ff5c7363dd4ba33c9db594ebbbf4948002f32718",
+    "conclusion": "success",
+    "started_at": "2026-12-24T04:55:58Z",
+    "duration_s": 227,
+    "jobs": {
+      "hygiene": 8,
+      "format": 12,
+      "lint": 12,
+      "types": 13,
+      "test": 42,
+      "regression": 14,
+      "build": 21,
+      "scan": 14,
+      "metrics": 15,
+      "publish": null
+    }
+  }
+]
